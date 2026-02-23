@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Cache files
+output/paper_trades/cache/
+__pycache__/
+*.pyc
+
+# Raw CSV match data (3700+ files, ~619 MB total)
+2026-*.csv
+
+# Large log files (>100 MB)
+movement_log.csv
+
+# OS files
+Thumbs.db
+.DS_Store

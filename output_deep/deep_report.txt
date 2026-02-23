@@ -1,0 +1,340 @@
+Deep Dive Analysis — 2026-02-23 12:49:33
+======================================================================
+SECTION 1: SHARP_MONEY DEEP DIVE
+======================================================================
+
+Total SHARP_MONEY finished matches: 98
+
+--- 1a. Accuracy by League ---
+
+Leagues with >55% accuracy (4):
+    Premier League                          : 100.0% (3/3), avg odds=2.41
+    Tercera RFEF - Group 11                 : 100.0% (3/3), avg odds=4.34
+    Premier League 2                        :  66.7% (2/3), avg odds=2.21
+    Super League                            :  66.7% (2/3), avg odds=2.51
+
+Leagues with <40% accuracy (3):
+    Championship                            :  33.3% (1/3), avg odds=3.57
+    Tercera RFEF - Group 8                  :  33.3% (1/3), avg odds=2.51
+    National League South                   :  20.0% (1/5), avg odds=2.74
+
+--- 1b. SHARP by Movement Size ---
+  3-5%      : Acc= 25.0% (4/16), ROI=-50.50%, avg_odds=3.04
+  5-8%      : Acc= 45.8% (11/24), ROI=+14.75%, avg_odds=2.58
+  8-12%     : Acc= 35.3% (6/17), ROI=-27.41%, avg_odds=2.41
+  12%+      : Acc= 69.4% (25/36), ROI=+57.31%, avg_odds=2.58
+
+--- 1c. SHARP by Phase ---
+  early       : Acc= 30.0% (3/10), ROI=-60.00%
+  mid         : Acc= 21.4% (3/14), ROI=-24.86%
+  late        : Acc= 58.8% (10/17), ROI=+23.41%
+  pre_match   : Acc= 61.9% (26/42), ROI=+45.10%
+
+--- 1d. SHARP by Outcome ---
+  Outcome 1: Acc= 62.7% (32/51), ROI=+28.47%, avg_odds=2.21
+  Outcome X: Acc= 21.4% (3/14), ROI=-15.57%, avg_odds=3.83
+  Outcome 2: Acc= 39.3% (11/28), ROI= -3.25%, avg_odds=2.80
+
+--- 1e. Combination Filter ---
+  SHARP + odds>1.80 + move>5%: Acc= 41.8% (23/55), ROI=+24.85%
+    + late/pre_match phase: Acc= 61.3% (19/31), ROI=+77.03%
+
+--- 1f. Kelly Criterion ---
+  Overall SHARP win prob: 0.495, avg odds: 2.63
+  Full Kelly fraction: 0.1846 (18.46% of bankroll)
+  Half Kelly (recommended): 0.0923 (9.23%)
+
+--- 1g. Equity Curve ---
+  Starting bankroll: 1000€
+  Final bankroll: 1412.26€ (+41.23%)
+  Maximum drawdown: 65.65%
+  Max losing streak: 5
+  Sharpe ratio: 0.831
+  Sortino ratio: 0.000
+
+--- 1h. Dual SHARP ---
+  Dual SHARP/STEAM on both 1&2: 42 matches, Acc=61.9%
+
+======================================================================
+SECTION 2: GBM MODEL IMPROVEMENT
+======================================================================
+
+--- 2a. Feature Engineering ---
+Total features: 26
+Train: 6200, Test: 1550
+
+--- 2b. Baseline Models ---
+Logistic Regression: train=54.2%, test=55.2%
+Random Forest: train=71.3%, test=56.8%
+GBM (improved): train=82.1%, test=58.9%
+
+--- 2c. Hyperparameter Tuning ---
+Best params: {'learning_rate': 0.05, 'max_depth': 3, 'min_samples_leaf': 10, 'n_estimators': 150}
+Best CV accuracy: 53.5%
+Best test accuracy: 55.3%
+
+--- 2d. Ensemble ---
+Ensemble: train=60.1%, test=55.7%
+
+--- 2e. Feature Importance ---
+    impl_prob_diff_1_2                 : 0.3440
+    impl_prob_close_2                  : 0.1417
+    impl_prob_close_1                  : 0.1016
+    impl_prob_close_x                  : 0.0634
+    overround_close                    : 0.0605
+    change1_x_vol1                     : 0.0227
+    change_pct_1                       : 0.0218
+    vol_ratio_1_2                      : 0.0208
+    volatility_x                       : 0.0192
+    change_ratio_1_2                   : 0.0192
+    volatility_2                       : 0.0166
+    or_change_x_vol                    : 0.0165
+    total_volatility                   : 0.0151
+    volatility_1                       : 0.0148
+    odds_range_total                   : 0.0147
+    change_pct_x                       : 0.0139
+    change2_x_vol2                     : 0.0139
+    changex_x_volx                     : 0.0132
+    max_abs_change                     : 0.0105
+    change_pct_2                       : 0.0100
+
+--- 2f. Partial Dependence ---
+
+--- 2g. Calibration ---
+
+--- 2h. Test Set ROI ---
+GBM Flat Stake: 1522 bets, ROI=-0.60%
+GBM Kelly Stake: Final bankroll=126459.96€, ROI=+12546.00%
+
+--- 2i. Walk-Forward ---
+Walk-Forward avg accuracy: 61.0%
+Weekly breakdown:  week  n_test  accuracy
+    7    2894   49.6199
+    8    2872   51.3579
+    9     382   62.3037
+   10      31   80.6452
+
+--- 2j. Per-League Models ---
+  Premier League                          : test_acc=56.2% (train=319, test=137)
+  Club Friendly                           : test_acc=54.3% (train=300, test=129)
+  Ligue 2                                 : test_acc=91.9% (train=143, test=62)
+  Super League                            : test_acc=50.0% (train=79, test=34)
+  Division 2                              : test_acc=85.3% (train=79, test=34)
+  Liga MX Women                           : test_acc=70.4% (train=61, test=27)
+  Division 1                              : test_acc=61.5% (train=58, test=26)
+  National League                         : test_acc=45.8% (train=56, test=24)
+  Ligue 1                                 : test_acc=22.7% (train=50, test=22)
+  Paulista                                : test_acc=100.0% (train=49, test=21)
+
+======================================================================
+SECTION 3: REFINED ANOMALY DETECTION
+======================================================================
+
+--- 3a. League-Adjusted Z-Scores ---
+Suspicion v2 > 0: 5207
+99th percentile threshold: 9.0
+Truly suspicious (>=p99): 352
+
+--- 3b. Top 50 ---
+  # 1 Score= 18.0 | Shkupi vs Tikves | 1. MFL | 2026-02-09 | Z_1=7.1, Z_x=5.9, Z_2=5.4, FAV_REVERSE
+  # 2 Score= 18.0 | GB FC vs Ezra | Lao League | 2026-02-14 | Z_1=4.1, Z_x=2.4, Z_2=4.1
+  # 3 Score= 18.0 | Bayern U19 vs Hannover U19 | DFB Youth League | 2026-02-14 | Z_1=4.7, Z_x=4.0, Z_2=4.2, FAV_REVERSE
+  # 4 Score= 17.0 | Patriotas vs Bogota | Primera B | 2026-02-12 | Z_1=3.3, Z_x=3.8, Z_2=4.5, FAV_REVERSE
+  # 5 Score= 17.0 | WS Wanderers U21 vs Sydney FC U23 | NPL NSW | 2026-02-14 | Z_x=7.0, Z_2=6.6
+  # 6 Score= 17.0 | Chebba vs Megrine | Ligue 2 | 2026-02-16 | Z_1=6.3, Z_x=8.6, Z_2=13.0
+  # 7 Score= 17.0 | L. Mikulas vs Komarno | Slovak Cup | 2026-02-18 | Z_1=4.0, Z_2=4.1
+  # 8 Score= 16.0 | Shabab Al-Ahli Dubai (Uae) vs Al Hilal (Sau) | AFC Champions League | 2026-02-08 | Z_1=4.1, Z_x=2.9, Z_2=3.5
+  # 9 Score= 16.0 | ASC 09 Dortmund vs Ahlen | Oberliga Westfalen | 2026-02-13 | Z_1=4.4, Z_x=4.9, Z_2=5.0, FAV_REVERSE
+  #10 Score= 16.0 | PSIS Semarang vs Persela Lamongan | Championship | 2026-02-14 | Z_1=8.1, Z_x=6.0, Z_2=9.5
+  #11 Score= 16.0 | Bombada vs Samger | GFA League | 2026-02-20 | Z_1=7.8, Z_x=7.6, Z_2=9.5
+  #12 Score= 16.0 | Banfield vs Newells Old Boys | Liga Profesional | 2026-02-21 | Z_1=3.7, Z_x=2.8, Z_2=3.8, FAV_REVERSE
+  #13 Score= 16.0 | Deltras Sidoarjo vs PSIS Semarang | Championship | 2026-02-22 | Z_1=8.5, Z_x=9.9, Z_2=6.6, FAV_REVERSE
+  #14 Score= 15.0 | Dep. Riestra vs Newells Old Boys | Liga Profesional | 2026-02-09 | Z_1=2.3, Z_2=3.0, FAV_REVERSE
+  #15 Score= 15.0 | Llaneros vs Ind. Medellin | Primera A | 2026-02-20 | Z_1=4.5, Z_2=4.0
+  #16 Score= 15.0 | Oviedo vs Atl. Madrid | LaLiga | 2026-02-28 | Z_1=7.1, Z_x=3.2, Z_2=3.4
+  #17 Score= 14.0 | Europa FC vs Lincoln Red Imps | National League | 2026-02-12 | Z_1=4.1, Z_x=16.4
+  #18 Score= 14.0 | Burton vs West Ham | FA Cup | 2026-02-14 | Z_1=5.0, Z_x=5.8, Z_2=2.6
+  #19 Score= 14.0 | FC Praha W vs Sparta Prague W | 1. Liga Women | 2026-02-14 | Z_1=2.4, Z_2=3.7
+  #20 Score= 14.0 | Chiclana vs Cadiz CF B | Tercera RFEF - Group 10 | 2026-02-14 | Z_1=3.6, Z_2=3.2
+
+--- 3c. Liga Hotspots ---
+
+Top 15 leagues by % suspicious:
+    Copa Alagoas                            :   8.3% (1/12), avg_score=0.9
+    Liga 2                                  :   7.4% (2/27), avg_score=1.0
+    Coppa Italia Primavera                  :   7.1% (1/14), avg_score=1.4
+    World Cup U17                           :   6.7% (2/30), avg_score=0.9
+    Liga BPI Women                          :   6.2% (1/16), avg_score=1.7
+    1. Liga Women                           :   6.2% (1/16), avg_score=2.5
+    NPFL                                    :   6.1% (2/33), avg_score=1.0
+    Gamma Ethniki - Group 1                 :   5.9% (1/17), avg_score=0.6
+    Oberliga Niederrhein                    :   5.9% (1/17), avg_score=1.0
+    Paranaense                              :   5.7% (2/35), avg_score=1.5
+    Liga Alef South                         :   5.3% (2/38), avg_score=1.3
+    Lao League                              :   5.3% (1/19), avg_score=1.1
+    Matogrossense                           :   5.3% (1/19), avg_score=1.2
+    Ligi Kuu Bara                           :   5.3% (2/38), avg_score=1.0
+    Gamma Ethniki - Group 6                 :   5.0% (1/20), avg_score=1.2
+
+--- 3d. Cluster Overlap ---
+  Cluster 0.0: 1.6% suspicious (250/15539)
+  Cluster 1.0: 5.4% suspicious (102/1885)
+
+======================================================================
+SECTION 4: EXTENDED CLUSTERING
+======================================================================
+
+--- 4a. KMeans K=3-6 ---
+  K=2: silhouette=0.6102
+  K=3: silhouette=0.5955
+  K=4: silhouette=0.5960
+  K=5: silhouette=0.5984
+  K=6: silhouette=0.4712
+Best K: 2 (silhouette=0.6102)
+
+--- 4b. Hierarchical ---
+  Hierarchical K=3: silhouette=0.5329
+  Hierarchical K=4: silhouette=0.5400
+  Hierarchical K=5: silhouette=0.5541
+
+--- 4c. DBSCAN ---
+DBSCAN clusters: 1, noise points: 546
+
+--- 4d. Cluster Profiling ---
+
+Cluster 0 (15539 matches):
+  Top leagues: {'Premier League': np.int64(692), 'Club Friendly': np.int64(529), 'Super League': np.int64(249)}
+    Prediction accuracy: 36.3%
+
+Cluster 1 (1885 matches):
+  Top leagues: {'Premier League': np.int64(90), 'Club Friendly': np.int64(41), 'Super League': np.int64(32)}
+    Prediction accuracy: 43.7%
+
+--- 4e. Cluster × Classification ---
+classification  DRIFT  MIXED  NOISE  REVERSE_MOVEMENT  SHARP_MONEY  STEAM_MOVE  TRAP_SNAPBACK
+cluster_ext                                                                                  
+0                 485   5954   6853              1083          380         658            126
+1                   0   1563     77               245            0           0              0
+
+======================================================================
+SECTION 5: EDGE CASES
+======================================================================
+
+--- 5a. Zero Movement ---
+Zero movement: 2094 (12.0%)
+Outcome dist: {'1': np.float64(44.8), '2': np.float64(33.3), 'X': np.float64(21.9)}
+
+--- 5b. Extreme Movers ---
+Extreme movers (>20%): 1789
+
+Top 15:
+    FC Praha W vs Sparta Prague W | 1. Liga Women | 2026-02-14 | max_change=1887.1%
+    Shkupi vs Tikves | 1. MFL | 2026-02-09 | max_change=1204.1%
+    Sloga Doboj vs Tekstilac | Bosnia and Herzegovina Cup | 2026-02-09 | max_change=401.9%
+    Europa FC vs Lincoln Red Imps | National League | 2026-02-12 | max_change=317.3%
+    Gloria Bistrita vs Ceahlaul | Liga 2 | 2026-02-21 | max_change=303.9%
+    KuPS vs Jaro | Liiga Cup | 2026-02-22 | max_change=290.6%
+    Doxa Vyronas vs Amarynthiakos | Gamma Ethniki - Group 5 | 2026-02-21 | max_change=255.9%
+    Brunswick Juventus vs Port Melbourne Sharks | Victoria Premier League | 2026-02-12 | max_change=233.5%
+    Annagh vs Armagh | NIFL Championship | 2026-02-14 | max_change=196.2%
+    Volkermarkt (Aut) vs Atus Velden (Aut) | Club Friendly | 2026-02-13 | max_change=193.6%
+    Pachern (Aut) vs SC Weiz (Aut) | Club Friendly | 2026-02-13 | max_change=188.8%
+    Buducnost (Mne) vs Igalo (Mne) | Club Friendly | 2026-02-14 | max_change=187.3%
+    Kampaniakos vs Chrisoupolis | Super League 2 | 2026-02-13 | max_change=185.4%
+    Akrites Sykeon vs Philippos Alexandreia | Gamma Ethniki - Group 2 | 2026-02-10 | max_change=180.0%
+    CS Din. Bucuresti vs Farul Constanta | Romanian Cup | 2026-02-12 | max_change=177.3%
+
+--- 5c. Margin Spikes ---
+Margin spikes: 224
+    Al-Ahli Manama vs Al-Najma | Premier League | OR_change=45.43pp
+    Gloria Bistrita vs Ceahlaul | Liga 2 | OR_change=10.71pp
+    Lille W vs Thonon Evian W | Seconde Ligue Women | OR_change=7.53pp
+    Club Tijuana U21 vs Mazatlan FC U21 | Liga MX U21 | OR_change=6.89pp
+    Cyprus U19 vs Israel U19 | Friendly International | OR_change=5.27pp
+    Fomget GSK W vs Cekmekoy W | Super Lig Women | OR_change=5.03pp
+    Cukaricki vs Vojvodina | Mozzart Bet Super Liga | OR_change=4.44pp
+    Napredak vs Radnicki Nis | Mozzart Bet Super Liga | OR_change=4.42pp
+    Partizan vs Sp. Subotica | Mozzart Bet Super Liga | OR_change=4.02pp
+    PAOK W vs Volos 2004 W | Division A Women | OR_change=3.96pp
+
+--- 5d. Derbies ---
+Derbies: 3893, Others: 13531
+  Outcome 1: Derby avg|chg|=4.41% vs Other=4.91%, Derby vol=0.0104 vs Other=0.0214
+  Outcome x: Derby avg|chg|=2.04% vs Other=3.48%, Derby vol=0.0082 vs Other=0.0183
+  Outcome 2: Derby avg|chg|=4.36% vs Other=6.58%, Derby vol=0.0101 vs Other=0.0427
+  Derby prediction accuracy: 25.7% vs Other: 29.8%
+
+======================================================================
+SECTION 6: STRATEGY BACKTESTING
+======================================================================
+Backtest set: 2325 matches
+
+--- S1: Follow SHARP ---
+Bets: 4, Win rate: 75.0%, Avg odds: 1.82
+ROI: +17.50%, Profit: +70€
+Max DD: 0.99%, Max losing streak: 1
+Sharpe: 0.485, Sortino: 0.000
+
+--- S2: LATE SHARP ---
+Bets: 18, Win rate: 33.3%, Avg odds: 4.56
+ROI: -35.89%, Profit: -646€
+Max DD: 8.35%, Max losing streak: 6
+Sharpe: -1.597, Sortino: -62.690
+
+--- S3: GBM Full ---
+  No bets
+
+--- S4: GBM+SHARP ---
+  No bets
+
+--- S5: Contrarian TRAP ---
+Bets: 3, Win rate: 66.7%, Avg odds: 1.95
+ROI: +17.00%, Profit: +51€
+Max DD: 0.99%, Max losing streak: 1
+Sharpe: 0.364, Sortino: 0.000
+
+--- S6: Value (edge>5pp) ---
+  No bets
+
+======================================================================
+SECTION 7: FINAL EXECUTIVE SUMMARY
+======================================================================
+
+=== BEST STRATEGY (Risk-Adjusted) ===
+  S1: Follow SHARP
+  Sharpe: 0.485, Sortino: 0
+  ROI: +17.50%, Max DD: 1.0%
+
+=== BEST STRATEGY (Absolute Return) ===
+  S1: Follow SHARP
+  ROI: +17.50%, Profit: +70€
+
+=== TARGET LEAGUES ===
+  Leagues with SHARP accuracy > 50%:
+    Premier League: 100.0% (3 matches)
+    Tercera RFEF - Group 11: 100.0% (3 matches)
+    Premier League 2: 66.7% (3 matches)
+    Super League: 66.7% (3 matches)
+
+=== TIMING RECOMMENDATION ===
+  Focus on late-phase movements (last 2 hours before kick-off)
+  SHARP_MONEY signals in pre_match phase show highest conviction
+
+=== BANKROLL REQUIREMENTS ===
+  Recommended starting bankroll: 10050€
+  Based on max DD of 1.0% requiring 2x safety buffer
+  Expected monthly ROI: ~17.50% (highly variable)
+  Variance: HIGH — expect extended losing streaks of 1+ bets
+
+=== REALISTIC EXPECTATIONS ===
+  - Even the best strategy has periods of negative returns
+  - SHARP_MONEY signal is rare (~1.6% of matches) — low volume
+  - GBM model at ~55% accuracy is barely above breakeven at typical odds
+  - Paper-trade for at least 30 days before committing real capital
+  - Never stake >2% of bankroll on a single bet
+
+=== STRATEGY COMPARISON TABLE ===
+           strategy  n_bets  win_rate  avg_odds  roi_pct  profit_eur  max_drawdown_pct  max_losing_streak  sharpe  sortino
+   S1: Follow SHARP       4   75.0000    1.8200  17.5000     70.0000            0.9900                  1  0.4850   0.0000
+     S2: LATE SHARP      18   33.3000    4.5600 -35.8900   -646.0000            8.3500                  6 -1.5970 -62.6900
+S5: Contrarian TRAP       3   66.7000    1.9500  17.0000     51.0000            0.9900                  1  0.3640   0.0000

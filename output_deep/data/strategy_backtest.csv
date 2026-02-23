@@ -1,0 +1,4 @@
+strategy,n_bets,win_rate,avg_odds,roi_pct,profit_eur,max_drawdown_pct,max_losing_streak,sharpe,sortino
+S1: Follow SHARP,4,75.0,1.82,17.5,70.0,0.99,1,0.485,0.0
+S2: LATE SHARP,18,33.3,4.56,-35.89,-646.0,8.35,6,-1.597,-62.69
+S5: Contrarian TRAP,3,66.7,1.95,17.0,51.0,0.99,1,0.364,0.0

@@ -1,0 +1,465 @@
+
+======================================================================
+REFINED SIGNALS — Deep Dive into Profitable Signals
+======================================================================
+Started: 2026-02-23 19:38:34
+
+======================================================================
+LOADING RAW CYCLE DATA
+======================================================================
+
+======================================================================
+ENRICHING MATCH-LEVEL DATA FROM RAW SNAPSHOTS
+======================================================================
+Direction: 23,250 | Rising: 8,052 | Falling: 6,398
+
+======================================================================
+MODULE 1: CORRECTION_UP DEEP DIVE
+======================================================================
+
+--- 1a. Precise characterisation of CORRECTION_UP matches ---
+N = 28
+  Opening odds (mean): 2.72
+  Closing odds (mean): 2.81
+  Change % (mean): 3.08
+  Change abs (mean): 0.09
+  Late concentration (mean): 0.03
+  n_snapshots (mean): 128.50
+  Accuracy: 75.00
+  Avg odds: 2.81
+
+  Leagues:
+    Club Friendly: 7
+    Paraibano: 2
+    Premier League: 2
+    Segunda RFEF - Group 1: 1
+    Liga de Ascenso: 1
+    Southern League Premier South: 1
+    National League South: 1
+    Tercera RFEF - Group 10: 1
+    Liga Portugal: 1
+    Super League: 1
+    Tercera RFEF - Group 5: 1
+    Segunda RFEF - Group 4: 1
+    WE League Women: 1
+    Acreano: 1
+    Tercera RFEF - Group 15: 1
+
+  Odds bins:
+    1.20-1.50: 2
+    1.50-1.80: 1
+    1.80-2.20: 3
+    2.20-2.80: 7
+    2.80-3.50: 9
+    3.50-5.00: 6
+    5.00+: 0
+
+  Rise start phase:
+    early: 28
+
+--- 1a-detail. Snapshot-level profile of CORRECTION_UP ---
+  Avg snapshots: 128.5
+  Snapshots until rise: 8.8
+
+--- 1a-comparison. CORRECTION vs NON-CORRECTION in same odds/league ---
+  CORRECTION: N=28 Acc=75.0%
+  NON-CORR matched: N=1162 Acc=33.9%
+
+--- 1b. Expanded CORRECTION_UP detection — relaxing criteria ---
+  Original: N=28
+                              Variant   N Acc% AvgOdds  ROI%       p
+                             Original 108 57.4    2.69 +54.3 <0.0001
+                          V1: lc<0.40 113 56.6    2.68 +52.0 <0.0001
+                          V2: lc<0.50 117 58.1    2.66 +54.8 <0.0001
+                          V3: dc<0.35 277 41.9    2.81 +17.8  0.0018
+                          V4: dc<0.40 411 40.6    2.94 +19.3  0.0012
+                        V5: early+mid 190 53.2    2.70 +43.7 <0.0001
+                   V6: early+mid+late 260 47.7    2.72 +29.9 <0.0001
+                  V7: lc<0.40+dc<0.35 300 42.7    2.82 +20.4  0.0005
+                  V8: lc<0.50+dc<0.40 465 41.1    2.94 +20.9  0.0003
+                V9: lc<0.50+early+mid 221 51.6    2.72 +40.4 <0.0001
+       V10: lc<0.40+dc<0.35+early+mid 483 42.7    2.85 +21.3 <0.0001
+      V11: lc<0.50+dc<0.40+all phases 903 38.9    3.00 +16.6  0.0003
+V12: SOFT — lc<0.60+dc<0.30+early+mid 382 46.3    2.82 +30.6 <0.0001
+BEST expanded: V2: lc<0.50, N=117, Acc=58.1%
+
+--- 1c. Feature analysis — CORRECTION vs all others ---
+  chg_pct: CORR=3.084 vs OTHER=10.153
+  chg_abs: CORR=0.087 vs OTHER=0.419
+  close_odds: CORR=2.811 vs OTHER=3.866
+  late_conc: CORR=0.030 vs OTHER=0.185
+  n_snapshots: CORR=128.500 vs OTHER=445.203
+
+--- 1c-implied. Opening vs Closing implied probability ---
+  Open IP=40.0% → Close IP=38.8%
+  Actual: 75.0%, Closing IP: 38.8%
+
+--- 1d. WHY does CORRECTION_UP work? ---
+  Favourites: 14.3%
+  Overround: 9.35 → 8.71
+  Hypothesis: Opening odds undervalued → market corrected UP → but actual
+  probability was between open and close, so betting at close = value.
+
+======================================================================
+MODULE 2: NEGLECT_UP DEEP DIVE
+======================================================================
+NEGLECT_UP N=1059
+
+--- 2a. Profitability — equity curve & cumulative profit ---
+  Bankroll: 1000→153€, MaxDD=87.5%, LongestLoss=14
+  Flat €20: Profit=-1,524€, ROI=-7.2%
+
+--- 2a-monthly. Monthly breakdown ---
+  Month    N  Wins Acc% AvgOdds ROI% Profit(€20)
+2026-02 1059   420 39.7    2.89 -7.2       -1524
+
+--- 2b. Filter optimisation — best sub-segment of NEGLECT_UP ---
+
+  By odds range:
+    1.20-1.50: N=93, Acc=77.4%, ROI=+3.0%
+    1.50-1.80: N=126, Acc=63.5%, ROI=+4.5%
+    1.80-2.20: N=167, Acc=53.3%, ROI=+6.9%
+    2.20-2.80: N=185, Acc=35.1%, ROI=-13.0%
+    2.80-3.50: N=226, Acc=24.8%, ROI=-21.7%
+    3.50-5.00: N=216, Acc=24.1%, ROI=-4.5%
+    5.00+: N=46, Acc=13.0%, ROI=+5.0%
+
+  Top NEGLECT leagues:
+    Botola Pro: N=5, Acc=80.0%
+    1. Lig: N=5, Acc=100.0%
+    Challenger Pro League: N=7, Acc=57.1%
+    Kategoria e Parë: N=6, Acc=83.3%
+    Primavera 2: N=8, Acc=50.0%
+    3. Liga: N=10, Acc=60.0%
+    Challenge League: N=7, Acc=57.1%
+    Highland League: N=5, Acc=40.0%
+    Cymru Premier: N=5, Acc=40.0%
+    Tercera RFEF - Group 8: N=7, Acc=57.1%
+    Serie B: N=7, Acc=42.9%
+    Serie A Women: N=6, Acc=50.0%
+    LaLiga2: N=5, Acc=40.0%
+    Super League Women: N=5, Acc=40.0%
+    Tercera RFEF - Group 15: N=6, Acc=50.0%
+
+  By change size:
+    1-3%: N=423, Acc=41.6%
+    3-5%: N=210, Acc=35.2%
+    5-8%: N=189, Acc=36.0%
+    8-15%: N=237, Acc=43.0%
+
+  By phase:
+    early: N=408, Acc=42.4%
+    mid: N=294, Acc=39.8%
+    late: N=210, Acc=35.2%
+    pre_match: N=90, Acc=45.6%
+
+--- 2b-combo. Best combined filter for NEGLECT_UP ---
+   Odds                    Phase    Chg   N Acc%  ROI%       p
+1.5-4.0           late+pre_match    big  56 44.6 +19.0  0.0513
+1.2-2.0                 mid+late  small  68 72.1 +17.7 <0.0001
+2.0-3.5           late+pre_match    big  32 43.8 +17.3  0.1444
+1.2-2.0                 mid+late    any 109 69.7 +15.6 <0.0001
+1.2-2.0                 mid+late medium  52 67.3 +13.0 <0.0001
+1.2-2.0                    early  small  50 68.0 +12.1 <0.0001
+1.2-2.0                 mid+late    big  41 65.9 +11.9 <0.0001
+1.2-2.0 early+mid+late+pre_match  small 152 68.4 +11.5 <0.0001
+1.5-4.0                    early    big 178 43.3  +8.8  0.0036
+1.2-2.0 early+mid+late+pre_match    any 261 64.8  +6.4 <0.0001
+2.0-3.5                    early    big 108 40.7  +5.8  0.0645
+1.5-4.0                    early    any 334 41.0  +5.7  0.0020
+1.5-4.0 early+mid+late+pre_match    big 329 40.1  +4.6  0.0058
+1.2-2.0           late+pre_match  small  70 64.3  +3.1 <0.0001
+1.2-2.0           late+pre_match    any  88 63.6  +3.0 <0.0001
+
+--- 2c. NEGLECT vs BOUNCE vs OVERREACTION — feature comparison ---
+           Type    N Acc% AvgOdds AvgChg% AvgLatConc AvgNSnap
+     NEGLECT_UP 1059 39.7    2.89     5.1       0.27      242
+      BOUNCE_UP 4486 31.0    3.52     5.4       0.15      502
+OVERREACTION_UP 1490 22.1    5.81    31.5       0.14      463
+       DRIFT_UP  833 34.8    3.21     1.8       0.19      369
+
+--- 2c-tree. Decision tree — what distinguishes NEGLECT? ---
+|--- dc_ratio <= 0.40
+|   |--- chg_pct <= 14.71
+|   |   |--- chg_pct <= 1.00
+|   |   |   |--- class: 0
+|   |   |--- chg_pct >  1.00
+|   |   |   |--- changes_ratio <= 0.15
+|   |   |   |   |--- class: 1
+|   |   |   |--- changes_ratio >  0.15
+|   |   |   |   |--- class: 0
+|   |--- chg_pct >  14.71
+|   |   |--- chg_pct <= 15.38
+|   |   |   |--- class: 0
+|   |   |--- chg_pct >  15.38
+|   |   |   |--- class: 0
+|--- dc_ratio >  0.40
+|   |--- class: 0
+
+  Tree accuracy: 100.0%
+
+======================================================================
+MODULE 3: STRATEGY R7 — DECONSTRUCTION & ROBUSTNESS
+======================================================================
+
+--- 3a. Individual filter contributions ---
+
+  Single filters:
+    Quality≥70: N=1199, Acc=30.8%, ROI=+10.7%
+    Odds 1.8-4.0: N=4978, Acc=32.1%, ROI=-5.1%
+    Non-exotic league: N=3117, Acc=30.5%, ROI=+12.0%
+    Smooth type: N=1920, Acc=38.1%, ROI=+15.4%
+
+  Two-filter combos:
+    Quality≥70 + Odds 1.8-4.0: N=939, Acc=32.6%
+    Quality≥70 + Non-exotic league: N=512, Acc=30.5%
+    Quality≥70 + Smooth type: N=634, Acc=35.2%
+    Odds 1.8-4.0 + Non-exotic league: N=1998, Acc=31.9%
+    Odds 1.8-4.0 + Smooth type: N=1288, Acc=33.6%
+    Non-exotic league + Smooth type: N=771, Acc=35.5%
+
+  Three-filter combos:
+    Quality≥70 + Odds 1.8-4.0 + Non-exotic league: N=404, Acc=33.7%
+    Quality≥70 + Odds 1.8-4.0 + Smooth type: N=506, Acc=36.2%
+    Quality≥70 + Non-exotic league + Smooth type: N=273, Acc=35.2%
+    Odds 1.8-4.0 + Non-exotic league + Smooth type: N=533, Acc=33.4%
+
+  Full R7:
+    R7: N=226, Acc=37.6%, ROI=+11.6%
+
+--- 3a-contribution. Marginal contribution of each filter ---
+    Without Quality≥70: N=533, Acc=33.4%
+    Without Odds 1.8-4.0: N=273, Acc=35.2%
+    Without Non-exotic league: N=506, Acc=36.2%
+    Without Smooth type: N=404, Acc=33.7%
+
+--- 3b. Relaxing R7 for more bets ---
+         Variant    N Acc% AvgOdds  ROI% Profit MaxDD%      p
+     R7-original  226 37.6    2.97 +11.6  +140€   45.1 0.0987
+          R7-q60  328 35.7    2.96  +5.7  -168€   60.9 0.2001
+          R7-q50  413 34.6    2.95  +2.0  -360€   59.8 0.3055
+          R7-q40  477 33.8    2.94  -0.7  -536€   67.5 0.4400
+    R7-odds-wide  246 37.0    2.95  +9.2   -34€   46.9 0.1256
+   R7-odds-wider  253 36.0    3.00  +8.0  -161€   51.9 0.2047
+     R7-q60+wide  371 34.8    2.94  +2.2  -429€   65.0 0.2958
+     R7-q50+wide  477 34.8    2.90  +0.9  -541€   73.3 0.2629
+    R7-q60+wider  385 34.3    3.01  +3.1  -431€   68.4 0.3641
+    R7-all-types  404 33.7    3.01  +1.4  -395€   64.8 0.4627
+      R7-q60+all  776 32.9    3.01  -1.1  -702€   78.6 0.6230
+R7-q50+wider+all 1497 31.9    3.08  -1.7  -963€   97.3 0.8810
+
+--- 3c. Walk-forward by day — R7 consistency ---
+       Day  N  Wins  Acc%   ROI% Profit(€20)
+2026-02-07 93    40  43.0  +24.1        +448
+2026-02-08 29     7  24.1  -37.8        -219
+2026-02-09  1     0   0.0 -100.0         -20
+2026-02-10  1     1 100.0 +139.0         +28
+2026-02-11  1     1 100.0 +184.0         +37
+2026-02-12  2     0   0.0 -100.0         -40
+2026-02-13  7     3  42.9  +25.9         +36
+2026-02-14 44    15  34.1  -13.5        -119
+2026-02-17  4     1  25.0  -40.5         -32
+2026-02-18  5     2  40.0  +13.4         +13
+2026-02-19  7     1  14.3  -56.6         -79
+2026-02-20  7     2  28.6  -30.6         -43
+2026-02-21 13     6  46.2  +39.4        +102
+2026-02-22  9     3  33.3   -9.0         -16
+2026-02-23  1     1 100.0 +204.0         +41
+2026-02-24  1     1 100.0 +204.0         +41
+2026-02-25  1     1 100.0 +204.0         +41
+  Days: 17, Avg acc: 48.9%
+  Best: +448€, Worst: -219€
+
+--- 3d. Monte Carlo — R7 ruin probability ---
+  Fixed 2%: Med=2,540€, P(ruin)=0.0%, P(2x)=63.8%
+  Fixed 3%: Med=3,534€, P(ruin)=0.0%, P(2x)=72.1%
+  Fixed 5%: Med=4,826€, P(ruin)=0.0%, P(2x)=70.6%
+  Quarter Kelly: Med=2,128€, P(ruin)=0.0%, P(2x)=54.6%
+  Half Kelly: Med=3,434€, P(ruin)=0.0%, P(2x)=71.6%
+  Full Kelly = 5.9%
+
+======================================================================
+MODULE 4: FALLING ODDS — IS IT THE BETTER STRATEGY?
+======================================================================
+  Falling DF: 6,398 rows
+
+--- 4a. Falling type classification ---
+           Type    N Acc% AvgOdds   ROI%        CI95       p AvgChg%
+     DRIFT_DOWN  783 35.4    3.27  +15.9 [32.1,38.8]  0.1203     1.8
+     SHARP_DOWN   15  0.0   30.58 -100.0  [0.0,20.4]  1.0000    11.9
+     CRASH_DOWN  808 31.4    4.45  +40.0 [28.3,34.7]  0.8817    24.1
+    BOUNCE_DOWN 3871 34.8    3.33  +16.2 [33.4,36.4]  0.0240     5.7
+   NEGLECT_DOWN  822 41.7    2.72  +13.7 [38.4,45.1] <0.0001     5.5
+CORRECTION_DOWN    6 50.0    2.50  +24.8 [18.8,81.2]  0.3196     1.4
+      LATE_DROP   93 33.3    3.33  +10.9 [24.6,43.4]  0.5389     6.9
+
+--- 4b. Bet on FALLING outcome — the favoured side ---
+  FALLING: N=6398, Acc=35.3%, ROI=+21.8%
+
+  By odds range:
+    1.20-1.50: N=564, Acc=77.0%
+    1.50-1.80: N=546, Acc=59.9%
+    1.80-2.20: N=656, Acc=51.5%
+    2.20-2.80: N=938, Acc=38.4%
+    2.80-3.50: N=1706, Acc=26.7%
+    3.50-5.00: N=1300, Acc=21.1%
+    5.00+: N=688, Acc=9.9%
+  Equity: 1€, MaxDD=99.9%
+
+  By type:
+    DRIFT_DOWN: N=783, Acc=35.4%, End=80€
+    SHARP_DOWN: N=15, Acc=0.0%, End=739€
+    CRASH_DOWN: N=808, Acc=31.4%, End=59€
+    BOUNCE_DOWN: N=3871, Acc=34.8%, End=1€
+    NEGLECT_DOWN: N=822, Acc=41.7%, End=150€
+    LATE_DROP: N=93, Acc=33.3%, End=613€
+
+--- 4b-strategies. Falling strategies with filters ---
+                Strategy    N Acc% AvgOdds   ROI% Profit MaxDD%       p
+     F1: All falling ≥2% 4939 35.3    3.53  +24.6  -999€   99.9  0.0021
+     F2: DRIFT_DOWN only  783 35.4    3.27  +15.9  -920€   92.0  0.1203
+     F3: SHARP_DOWN only   15  0.0   30.58 -100.0  -261€   26.1  1.0000
+    F4: Mid-odds 1.8-4.0 4033 33.0    2.91   -3.9  -999€   99.9  0.6775
+  F5: All+mid+non-exotic 1159 34.8    2.87   -0.3  -861€   89.4  0.1569
+F6: SHARP+mid+non-exotic    0    -     NaN    NaN    NaN    NaN     NaN
+F7: DRIFT+mid+non-exotic  192 29.2    3.00  -12.5  -551€   55.8  0.9045
+ F8: Favs falling (<2.0) 1450 65.2    1.58   +2.9  -150€   46.6 <0.0001
+
+--- 4c. RISING vs FALLING — side-by-side comparison ---
+         Strategy    N Acc% AvgOdds  ROI% Profit MaxDD% Sharpe      p
+ RISING best (R7)  226 37.6    2.97 +11.6  +140€   45.1  0.034 0.0987
+FALLING best (F5) 1159 34.8    2.87  -0.3  -861€   89.4 -0.051 0.1569
+
+--- 4d. Combined signal: SHARP_DOWN + NEGLECT_UP opposite ---
+  SHARP_DOWN+NEGLECT_UP: N=1, Acc=0.0%, ROI=-100.0%
+  SHARP_DOWN all: N=15, Acc=0.0%, End=739€
+
+======================================================================
+MODULE 5: ULTIMATE STRATEGY — COMPOSITE SCORING
+======================================================================
+
+--- 5a. Composite signal scoring ---
+  Scored: 22,889
+count   22889.0000
+mean       11.2906
+std        13.9100
+min       -35.0000
+25%         5.0000
+50%        15.0000
+75%        20.0000
+max        65.0000
+
+--- 5b. Threshold optimisation ---
+Threshold     N  Acc% AvgOdds   ROI%  Profit MaxDD% Sharpe       p
+      ≥10 15602  34.7    2.93   +1.7   -999€   99.9 -0.068  0.0001
+      ≥20  7519  33.7    2.94   -0.9   -999€   99.9 -0.069  0.2452
+      ≥25  3218  34.1    2.91   -0.8   -999€   99.9 -0.077  0.1964
+      ≥30  1618  35.9    2.85   +2.4   -962€   96.6 -0.064  0.0154
+      ≥35  1047  36.7    2.81   +3.1   -844€   86.9 -0.055  0.0123
+      ≥40   690  37.2    2.79   +3.9   -625€   77.8 -0.042  0.0168
+      ≥45   442  39.6    2.83  +11.9    +52€   41.4  0.017  0.0034
+      ≥50   238  45.8    2.79  +27.7 +1,232€   18.7  0.138 <0.0001
+      ≥55    83  48.2    2.92  +40.6   +625€   19.5  0.217  0.0035
+      ≥60    27  66.7    2.96  +97.5   +699€    9.6  0.662  0.0004
+      ≥65     9 100.0    3.22 +222.2   +479€    0.0  6.146 <0.0001
+
+--- 5c. Position sizing comparison ---
+  Best threshold: ≥60
+  Full Kelly=49.68%
+       Sizing Stake%    Final    Profit MaxDD% Sharpe
+     Fixed 1%  1.00%   1,309€     +309€    4.9  0.662
+     Fixed 2%  2.00%   1,699€     +699€    9.6  0.662
+     Fixed 3%  3.00%   2,187€   +1,187€   14.2  0.662
+     Fixed 5%  5.00%   3,541€   +2,541€   22.8  0.662
+Quarter Kelly 12.42%  16,544€  +15,544€   49.2  0.662
+   Half Kelly 24.84% 106,172€ +105,172€   77.5  0.662
+   Full Kelly 25.00% 108,169€ +107,169€   77.7  0.662
+
+--- 5d. Paper trading sheet — current top alerts ---
+
+  Paper Trading Top 30 by Score:
+  #1 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #2 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #3 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #4 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #5 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #6 Chippenham vs Maidstone | 1 @ 3.86 | Score=65 | CORRECTION_UP(+30);smooth(+10);opp_NEGLE
+  #7 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #8 Estoril vs Tondela | X @ 3.86 | Score=65 | CORRECTION_UP(+30);smooth(+10);opp_NEGLE
+  #9 R. Volgograd (Rus) vs Ulyanovsk (Rus) | 2 @ 3.04 | Score=65 | CORRECTION_UP(+30);smooth(+10);odds_swee
+  #10 Kuban (Rus) vs Omsk (Rus) | 2 @ 2.63 | Score=60 | NEGLECT_UP(+20);smooth(+10);opp_NEGLECT(
+
+======================================================================
+MODULE 6: HONEST REPORT
+======================================================================
+
+══════════════════════════════════════════════════════════════════════
+ISKREN IZVJEŠTAJ — Refined Signals Analysis
+══════════════════════════════════════════════════════════════════════
+
+--- 1. Koja strategija JEDINA radi? ---
+  R7: N=226, Acc=37.6%, ROI=+11.6%
+    Equity: 1,140€, MaxDD=45.1%
+    p = 0.0987
+  Razlog: 4 filtera eliminiraju noise
+
+--- 2. Koliki je REALNI edge? ---
+  Acc CI: [31.6%, 44.1%]
+  EV: +0.1163, ROI: +11.6%
+  Worst case: Acc=31.6%, ROI=-6.4%
+
+--- 3. Koliko oklada trebam za potvrdu? ---
+  ±5pp → need 623 bets
+  ±3pp → need 1731 bets
+  ±2pp → need 3893 bets
+  ±5pp: ~12 days more
+  ±3pp: ~47 days more
+  ±2pp: ~114 days more
+
+--- 4. Koliko mogu REALNO zaraditi mjesečno? ---
+
+  Monthly earnings (969 bets/month, €20 flat):
+    Conservative (lower CI): -1,231€/month
+    Best estimate: +2,252€/month
+    Optimistic (upper CI): +5,974€/month
+
+  Proportional 2% of 1000€:
+    1 month: 1,140€
+  ⚠ Realni zaradak: 30-50% manji od projekcije
+
+--- 5. RIZICI ---
+  1. SAMPLE SIZE: N=226 je mali uzorak. Jedna loša serija može promijeniti statistiku.
+  2. OVERFITTING: 4 filtera optimizirana na istom datasetu. Nema out-of-sample validacije.
+  3. DATA PERIOD: Samo 7 dana podataka. Sezonalnost nije testirana.
+  4. MARKET ADAPTATION: Bookmakers koriste AI i prilagođavaju se. Edge može nestati.
+  5. EXECUTION: Kvote se mijenjaju brzo. Moment kada vidiš signal - kvota može biti drugačija.
+  6. EMOTIONAL RISK: 20+ uzastopnih gubitaka moguće. Jesi li spreman?
+  7. SURVIVORSHIP BIAS: Od 10 testiranih strategija, 1 je profitabilna. To je očekivano i random.
+  8. MONEY MANAGEMENT: Čak i s edgeom, preveliki stake = bankrot.
+  Bonferroni adj p-value test: NE PROLAZI
+
+--- 6. Preporuka — paper trading plan ---
+
+  Plan:
+  1. Paper trade 60 dana
+  2. Cilj: 200+ oklada, rolling acc ≥40%
+  3. Pozitivan ROI u ≥50% dana
+  4. Stop ako acc < 37% na 100+ oklada
+  5. Real money tek nakon 200 oklada
+
+--- 7. Pravila za ODUSTAJANJE ---
+
+  Stop: acc<35% (50 bets), 3 tjedna neg ROI, DD>25%
+  Pauza: DD 15-25%, 5 gubitaka zaredom
+
+--- FINAL SCORECARD ---
+       Signal    N Acc%                        Verdict
+CORRECTION_UP   28 75.0                 PREMALI UZORAK
+   NEGLECT_UP 1059 39.7                 GUBITAK (153€)
+   R7 (combo)  226 37.6 JEDINI PROFITABILAN — p=0.0987
+FALLING (all) 6398 35.3                   GUBITAK (1€)
+Composite ≥40  690 37.2       GUBITAK (375€, p=0.0168)
+Composite ≥50  238 45.8      PROFIT (2,232€, p=0.0000)
+Composite ≥60   27 66.7      PROFIT (1,699€, p=0.0004)
+
+ZAKLJUČAK: Paper trade R7, 60 dana, 200 oklada minimum.

@@ -1,0 +1,88 @@
+======================================================================
+EXECUTIVE SUMMARY — Odds Movement Analysis
+======================================================================
+Date Range: 2026-02-07 to 2026-03-02
+Total Matches: 24,187 | Finished: 7,750 | Upcoming: 16,437
+Total Snapshots: 3,921,369
+Unique Leagues: 416
+Unique Countries: 141
+
+1. STABILITY
+   Outcome 1: avg |change|=3.63%, matches with >5% move: 20.4%
+   Outcome x: avg |change|=2.39%, matches with >5% move: 14.1%
+   Outcome 2: avg |change|=4.61%, matches with >5% move: 23.9%
+   Most volatile league: 1. SZNL Women (avg vol: 1.1956)
+
+2. CLASSIFICATION DISTRIBUTION
+   NOISE                    :  56.6% (13691 matches)
+   MIXED                    :  31.1% (7517 matches)
+   REVERSE_MOVEMENT         :   5.5% (1328 matches)
+   STEAM_MOVE               :   2.7% (658 matches)
+   DRIFT                    :   2.0% (486 matches)
+   SHARP_MONEY              :   1.6% (381 matches)
+   TRAP_SNAPBACK            :   0.5% (126 matches)
+
+3. TIMING — Where do movements happen?
+   early          : 1,897,482 snapshots
+   mid            : 487,794 snapshots
+   late           : 202,497 snapshots
+   pre_match      : 107,618 snapshots
+
+4. TOP LEAGUES BY VOLATILITY
+   1. SZNL Women                           : 1.1956
+   SWPL 1 Women                            : 0.8644
+   Polish Cup Women                        : 0.8033
+   NB I Women                              : 0.3827
+   Mozzart Serbian Cup                     : 0.3720
+   Liga BPI Women                          : 0.3017
+   1. Liga Women                           : 0.2613
+   Scottish Cup Women                      : 0.2495
+   Women's National League North           : 0.2150
+   Premiere Ligue Women                    : 0.1683
+
+5. PREDICTIVE POWER
+   Overall accuracy: 38.2% (baseline: 33.3%)
+   NOISE                    : 28.1% (395 matches)
+   DRIFT                    : 32.4% (108 matches)
+   MIXED                    : 40.6% (3444 matches)
+   SHARP_MONEY              : 49.5% (93 matches)
+   STEAM_MOVE               : 32.0% (100 matches)
+   TRAP_SNAPBACK            : 13.3% (15 matches)
+   REVERSE_MOVEMENT         : 33.9% (768 matches)
+
+6. BOOKMAKER MARGINS
+   Average overround at open:  9.21%
+   Average overround at close: 8.98%
+   Average overround change:   -0.224%
+
+7. TOP SUSPICIOUS MATCHES
+   Score=27 | CotonTchad vs Galactik | Premiere Division | Reasons: ODD_1_OUTLIER(z=3.6); ODD_x_OUTLIER(z=3.9); ODD_2_OUTLIER(z=4.3); PERFECT_MOVE_1(20.1%); PERFECT_MOVE_x(21.5%); PERFECT_MOVE_2(23.6%); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2
+   Score=24 | Colegiales vs Atletico Atlanta | Primera Nacional | Reasons: ODD_1_OUTLIER(z=3.3); PERFECT_MOVE_1(18.3%); PERFECT_MOVE_x(6.2%); PERFECT_MOVE_2(10.8%); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2; FAV_REVERSE_HOME(18.3%)
+   Score=22 | Mons Calpe vs Europa Point | National League | Reasons: ODD_1_OUTLIER(z=3.9); PERFECT_MOVE_1(52.0%); PERFECT_MOVE_x(25.8%); PERFECT_MOVE_2(34.4%); HIGH_VOL_x; HIGH_VOL_2; FAV_REVERSE_HOME(52.0%)
+   Score=21 | Benfica vs Real Madrid | Champions League | Reasons: ODD_1_OUTLIER(z=3.7); ODD_2_OUTLIER(z=3.9); PERFECT_MOVE_1(16.2%); PERFECT_MOVE_x(7.1%); PERFECT_MOVE_2(16.8%); FAV_REVERSE_AWAY(16.8%)
+   Score=21 | Montevideo City vs Juventud | Liga AUF Uruguaya | Reasons: ODD_1_OUTLIER(z=3.4); ODD_x_OUTLIER(z=3.8); ODD_2_OUTLIER(z=9.9); PERFECT_MOVE_1(14.8%); PERFECT_MOVE_x(16.1%); PERFECT_MOVE_2(39.7%)
+   Score=21 | Hull U21 vs Sheffield Wed U21 | Professional Development League | Reasons: ODD_1_OUTLIER(z=5.7); ODD_2_OUTLIER(z=4.9); PERFECT_MOVE_1(41.3%); PERFECT_MOVE_x(9.9%); PERFECT_MOVE_2(35.7%); FAV_REVERSE_HOME(41.3%)
+   Score=19 | Banfield vs Newells Old Boys | Liga Profesional | Reasons: ODD_1_OUTLIER(z=4.2); ODD_2_OUTLIER(z=4.7); PERFECT_MOVE_x(5.8%); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2; FAV_REVERSE_HOME(17.3%)
+   Score=19 | Llaneros vs Ind. Medellin | Primera A | Reasons: ODD_1_OUTLIER(z=4.0); ODD_2_OUTLIER(z=5.7); PERFECT_MOVE_1(21.5%); HIGH_VOL_1; HIGH_VOL_2; FAV_REVERSE_AWAY(29.3%); CROSS_OUTCOME_INCONSISTENT
+   Score=19 | Doxa vs M.E.A.P. Nisou | Division 2 | Reasons: ODD_2_OUTLIER(z=8.3); PERFECT_MOVE_1(13.9%); PERFECT_MOVE_x(20.8%); PERFECT_MOVE_2(62.5%); HIGH_VOL_x; HIGH_VOL_2
+   Score=19 | Monagas vs Dep. Tachira | Liga FUTVE | Reasons: PERFECT_MOVE_1(23.9%); PERFECT_MOVE_2(22.3%); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2; FAV_REVERSE_HOME(23.9%); CROSS_OUTCOME_INCONSISTENT
+   Score=18 | Raalte vs Urk | Derde Divisie | Reasons: ODD_2_OUTLIER(z=3.5); PERFECT_MOVE_1(6.4%); PERFECT_MOVE_x(21.0%); PERFECT_MOVE_2(30.8%); FAV_REVERSE_HOME(6.4%)
+   Score=18 | Termalica B-B. vs Gornik Zabrze | Ekstraklasa | Reasons: PERFECT_MOVE_1(13.5%); PERFECT_MOVE_x(11.0%); PERFECT_MOVE_2(6.8%); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2
+   Score=18 | Bayern U19 vs Hannover U19 | DFB Youth League | Reasons: ODD_1_OUTLIER(z=4.3); ODD_x_OUTLIER(z=4.7); ODD_2_OUTLIER(z=4.0); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2; FAV_REVERSE_HOME(13.7%)
+   Score=18 | Plymouth Parkway vs Walton & Hersham | Southern League Premier South | Reasons: ODD_1_OUTLIER(z=4.0); PERFECT_MOVE_1(31.8%); PERFECT_MOVE_x(12.1%); PERFECT_MOVE_2(20.3%); FAV_REVERSE_AWAY(20.3%)
+   Score=18 | Al Hussein vs Esteghlal F.C. | AFC Champions League 2 | Reasons: ODD_1_OUTLIER(z=5.8); PERFECT_MOVE_1(74.4%); PERFECT_MOVE_x(7.2%); PERFECT_MOVE_2(40.6%); FAV_REVERSE_HOME(74.4%)
+   Score=17 | Al Ahly Benghazi vs Al Sadaqa | Premier League | Reasons: ODD_2_OUTLIER(z=4.8); PERFECT_MOVE_1(18.0%); PERFECT_MOVE_x(5.7%); PERFECT_MOVE_2(35.5%); HIGH_VOL_2
+   Score=17 | Sporting Cristal vs U. de Deportes | Liga 1 | Reasons: ODD_1_OUTLIER(z=6.7); ODD_2_OUTLIER(z=3.8); PERFECT_MOVE_2(18.9%); HIGH_VOL_1; HIGH_VOL_2; FAV_REVERSE_HOME(31.9%)
+   Score=17 | Douane vs Nouakchott King's | Ligue 1 | Reasons: PERFECT_MOVE_1(5.8%); PERFECT_MOVE_2(9.6%); HIGH_VOL_1; HIGH_VOL_x; HIGH_VOL_2; FAV_REVERSE_HOME(5.8%)
+   Score=17 | Lech Poznan vs Rakow | Ekstraklasa | Reasons: ODD_1_OUTLIER(z=3.4); ODD_2_OUTLIER(z=3.3); PERFECT_MOVE_2(16.5%); HIGH_VOL_1; HIGH_VOL_2; FAV_REVERSE_HOME(16.9%)
+   Score=17 | Rutsiro vs Al-Hilal Omdurman | Premier League | Reasons: PERFECT_MOVE_1(22.7%); PERFECT_MOVE_x(9.5%); PERFECT_MOVE_2(8.5%); HIGH_VOL_1; FAV_REVERSE_AWAY(8.5%)
+
+8. RECOMMENDATION
+   Based on the analysis:
+   - Focus on SHARP_MONEY and LATE_SHARP signals for highest accuracy
+   - Ignore NOISE movements (<2% change)
+   - Monitor reverse movements on favorites as potential value bets
+   - Exotic/lower leagues show higher volatility but also more noise
+   - Time-based split backtesting is essential before live deployment
+
+======================================================================

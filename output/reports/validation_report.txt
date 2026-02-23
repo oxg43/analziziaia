@@ -1,0 +1,239 @@
+Validation Framework — 2026-02-23 13:18:43
+======================================================================
+MODULE 1: STATISTICAL VALIDATION
+======================================================================
+
+--- Validation Results ---
+Signal                         N  Accuracy            95% CI    p-value  Sig?  Cohen h   Need N
+-----------------------------------------------------------------------------------------------
+SHARP overall                 93     49.5%    [39.5%, 59.4%]     0.0009   YES    0.329       73
+Combo filter                  55     41.8%    [29.7%, 55.0%]     0.1177    NO    0.175      255
+SHARP 12%+ moves              36     69.4%    [53.1%, 82.0%]    <0.0001   YES    0.739       15
+Ligue 2 (GBM)                 62     91.9%    [82.5%, 96.5%]    <0.0001   YES    1.333        5
+Paulista (GBM)                21    100.0%   [84.5%, 100.0%]    <0.0001   YES    1.911        3
+PL (GBM)                     137     56.2%    [47.8%, 64.2%]    <0.0001   YES    0.464       37
+Division 2 (GBM)              34     85.3%    [69.9%, 93.6%]    <0.0001   YES    1.124        7
+Liga MX Women (GBM)           27     70.4%    [51.5%, 84.1%]    <0.0001   YES    0.760       14
+WF Week 7                   2894     49.6%    [47.8%, 51.4%]    <0.0001   YES    0.332       72
+WF Week 8                   2872     51.4%    [49.6%, 53.2%]    <0.0001   YES    0.368       59
+WF Week 9                    382     62.3%    [57.3%, 67.0%]    <0.0001   YES    0.588       23
+WF Week 10                    31     80.6%    [63.7%, 90.8%]    <0.0001   YES    0.998        8
+Cluster 0 accuracy         15539     36.3%    [35.5%, 37.1%]    <0.0001   YES    0.062     2024
+Cluster 1 accuracy          1885     43.7%    [41.5%, 46.0%]    <0.0001   YES    0.214      173
+S1: Follow SHARP               4     75.0%    [30.1%, 95.4%]     0.1111    NO    0.863       11
+S2: LATE SHARP                18     33.3%    [16.3%, 56.3%]     0.5878    NO    0.000        ∞
+S5: Contrarian TRAP            3     66.7%    [20.8%, 93.9%]     0.2593    NO    0.680       17
+
+=== INTERPRETACIJA ===
+Od 17 testiranih signala, 13 je statistički značajno (p<0.05)
+UPOZORENJE: Premali uzorci (N<30): Paulista (GBM), Liga MX Women (GBM), S1: Follow SHARP, S2: LATE SHARP, S5: Contrarian TRAP
+
+======================================================================
+MODULE 2: POWER ANALYSIS
+======================================================================
+
+Trenutne stope:
+  Mečevi: 3455/dan
+  Završeni: 1107/dan
+  SHARP: 14.0/dan
+
+--- Potreban N i dani scrapanja ---
+Strategija                           Obs. p  Null p   Need N  Signals/d     Dani
+--------------------------------------------------------------------------------
+SHARP overall (5pp edge)              38.3%   33.3%      731       14.0       53
+SHARP overall (10pp edge)             43.3%   33.3%      186       14.0       14
+SHARP overall (15pp edge)             48.3%   33.3%       84       14.0        6
+Combo filter (10pp edge)              43.3%   33.3%      186        4.2       45
+GBM all finished (5pp edge)           38.3%   33.3%      731     1107.1        1
+GBM all finished (10pp edge)          43.3%   33.3%      186     1107.1        1
+Any signal (5pp edge)                 38.3%   33.3%      731      110.7        7
+
+--- Per-liga validacija ---
+N za 5pp edge: 731
+Liga                                 Mečeva/7d   Na dan  Dani za N
+------------------------------------------------------------------
+Premier League                            1304    186.3          4
+Club Friendly                              707    101.0          8
+Super League                               433     61.9         12
+Ligue 2                                    392     56.0         14
+League Two                                 390     55.7         14
+League One                                 374     53.4         14
+National League                            303     43.3         17
+Division 1                                 296     42.3         18
+Championship                               285     40.7         18
+Ligue 1                                    274     39.1         19
+
+=== ZAKLJUČAK ===
+Za SHARP validaciju: ~731 oklada = ~53 dana scrapanja
+Za GBM validaciju: ~731 oklada = ~1 dana scrapanja
+
+======================================================================
+MODULE 3: PAPER TRADING SYSTEM
+======================================================================
+
+--- 3a. Signal Generator ---
+Upcoming s predikcijom: 0
+Signali (confidence>=60): 0
+Nema signala s confidence >= 60
+
+--- 3b. Bet Tracker ---
+Nema paper trades
+
+--- 3c. Daily Report ---
+Daily report: C:\Users\bibia\Desktop\ANALIZAMOVMENTA23\movement\output\reports\daily_report_2026-02-23.txt
+=== DAILY REPORT — 2026-02-23 ===
+
+Novi signali danas: 0
+
+--- 3d. Confidence Distribution ---
+
+======================================================================
+MODULE 4: FEATURE ENGINEERING V2
+======================================================================
+
+--- 4.1 Odds-Based ---
+Odds features: 5
+
+--- 4.2 Movement-Based ---
+Movement features: 12
+
+--- 4.3 Liga-Based ---
+Liga features: 4
+
+--- 4.4 Time-Based ---
+Time features: 3
+
+Ukupno novih features: 24
+Features: ['favorite_odds', 'underdog_odds', 'odds_ratio', 'draw_distance', 'implied_prob_sum', 'sharp_intensity_1', 'consistency_score_1', 'sharp_intensity_x', 'consistency_score_x', 'sharp_intensity_2', 'consistency_score_2', 'movement_agreement', 'strongest_signal', 'relative_move_1', 'relative_move_x', 'relative_move_2', 'max_abs_change', 'league_avg_volatility', 'league_sharp_accuracy', 'league_match_count', 'is_exotic', 'day_of_week', 'is_weekend', 'total_monitoring_hours']
+Saved: 7750 rows, 92 cols
+
+======================================================================
+MODULE 5: ENSEMBLE MODEL
+======================================================================
+Ensemble features: 40
+Train: 6200, Test: 1550
+
+--- 5.1 Individual Models ---
+GBM: test=56.4%
+LR: test=56.1%
+RF: test=61.9%
+XGB: test=56.2%
+
+--- 5.2 Ensemble Methods ---
+Soft Voting: test=57.5%
+Weighted Voting: test=58.4%
+
+--- 5.3 Stacking ---
+Stacking: test=57.4%
+
+--- 5.4 Agreement Filter ---
+Agreement >= 3: 1525 bets, acc=57.5%
+Agreement >= 4: 1316 bets, acc=62.0%
+Agreement >= 5: 851 bets, acc=63.8%
+
+--- 5.5 Walk-Forward Ensemble ---
+
+Walk-Forward: Ensemble=66.6%, GBM=71.8%
+
+--- 5.6 Summary ---
+Model                       Test Acc
+GBM                            56.4%
+LR                             56.1%
+RF                             61.9%
+XGB                            56.2%
+Soft Voting                    57.5%
+Weighted Voting                58.4%
+Stacking                       57.4%
+Agreement>=3                   57.5% (N=1525)
+Agreement>=4                   62.0% (N=1316)
+Agreement>=5                   63.8% (N=851)
+
+======================================================================
+MODULE 6: RISK MANAGEMENT
+======================================================================
+SHARP: N=93, WR=49.5%, Avg odds=2.63
+
+--- 6.1 Kelly Criterion ---
+Full Kelly: 18.46%
+Half Kelly: 9.23%
+Quarter Kelly: 4.61%
+
+--- 6.2 Drawdown Protection ---
+Pravilo 1: Ako drawdown > 15% → smanji na Quarter Kelly
+Pravilo 2: Ako drawdown > 25% → STOP, pauziraj 48h, re-evaluiraj model
+Pravilo 3: Ako losing streak > 8 uzastopnih → pauziraj 48h
+Pravilo 4: Nikad > 10% bankrolla na jednu okladu
+Pravilo 5: Dnevni limit: max 5 oklada
+
+--- 6.3 Monte Carlo ---
+
+Half Kelly: median=1,081€, P(ruin)=0.0%, P(double)=20.3%
+
+Quarter Kelly: median=1,470€, P(ruin)=0.0%, P(double)=37.2%
+
+Fixed 2%: median=5,718€, P(ruin)=0.0%, P(double)=71.2%
+
+--- 6.4 Optimalni bankroll ---
+Expected max streak: ~9
+Preporučeni bankroll: 2,415€
+
+======================================================================
+MODULE 7: MONITORING & DRIFT DETECTION
+======================================================================
+
+--- 7.1 Rolling Accuracy ---
+Rolling 50: latest=30.0%, range=[20.0%, 62.0%]
+⚠ Below threshold 55.1% of time
+
+--- 7.2 Feature Drift ---
+
+First 3875 vs last 3875 matches:
+    change_pct_1             : KS=0.0380, p=0.0077 → DRIFT!
+    change_pct_x             : KS=0.0764, p=0.0000 → DRIFT!
+    change_pct_2             : KS=0.0471, p=0.0004 → DRIFT!
+    volatility_1             : KS=0.2704, p=0.0000 → DRIFT!
+    volatility_x             : KS=0.2962, p=0.0000 → DRIFT!
+    volatility_2             : KS=0.2326, p=0.0000 → DRIFT!
+    overround_close          : KS=0.0392, p=0.0054 → DRIFT!
+⚠ Features s drift-om: ['change_pct_1', 'change_pct_x', 'change_pct_2', 'volatility_1', 'volatility_x', 'volatility_2', 'overround_close']
+
+--- 7.3 Odds Shift ---
+    close_1: mean 2.96 → 2.89, KS=0.0374, p=0.0092 → SHIFT!
+    close_x: mean 3.96 → 3.94, KS=0.0337, p=0.0255 → OK
+    close_2: mean 4.21 → 4.38, KS=0.0396, p=0.0049 → SHIFT!
+
+--- 7.4 SHARP Rate ---
+
+SHARP rate by day:
+    2026-02-07: 49.0/819.0 = 6.0%
+    2026-02-08: 11.0/752.0 = 1.5%
+    2026-02-09: 2.0/136.0 = 1.5%
+    2026-02-10: 0.0/311.0 = 0.0%
+    2026-02-11: 0.0/396.0 = 0.0%
+    2026-02-12: 0.0/364.0 = 0.0%
+    2026-02-13: 0.0/437.0 = 0.0%
+    2026-02-14: 21.0/1149.0 = 1.8%
+    2026-02-15: 0.0/101.0 = 0.0%
+    2026-02-16: 0.0/37.0 = 0.0%
+    2026-02-17: 0.0/93.0 = 0.0%
+    2026-02-18: 5.0/220.0 = 2.3%
+    2026-02-19: 1.0/224.0 = 0.4%
+    2026-02-20: 2.0/375.0 = 0.5%
+    2026-02-21: 2.0/1061.0 = 0.2%
+    2026-02-22: 5.0/862.0 = 0.6%
+    2026-02-23: 0.0/105.0 = 0.0%
+    2026-02-24: 0.0/105.0 = 0.0%
+    2026-02-25: 0.0/48.0 = 0.0%
+    2026-02-26: 0.0/31.0 = 0.0%
+    2026-02-27: 0.0/31.0 = 0.0%
+    2026-02-28: 0.0/31.0 = 0.0%
+    2026-03-01: 0.0/31.0 = 0.0%
+    2026-03-02: 0.0/31.0 = 0.0%
+Average SHARP rate: 0.62%
+
+--- 7.5 Model Health ---
+
+Model Status: WARNING
+  ⚠ Low accuracy — consider retraining
+  ⚠ Multiple features drifting — data distribution may have changed
+Monitoring log: C:\Users\bibia\Desktop\ANALIZAMOVMENTA23\movement\output\data\monitoring.csv

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-02-23T13:21:28.291952",
+  "total_matches": 24187,
+  "finished": 7750,
+  "sharp_count": 98,
+  "rolling_accuracy": 30.0,
+  "feature_drift_count": 7,
+  "features_drifting": [
+    "change_pct_1",
+    "change_pct_x",
+    "change_pct_2",
+    "volatility_1",
+    "volatility_x",
+    "volatility_2",
+    "overround_close"
+  ],
+  "status": "WARNING",
+  "issues": [
+    "Low accuracy \u2014 consider retraining",
+    "Multiple features drifting \u2014 data distribution may have changed"
+  ]
+}

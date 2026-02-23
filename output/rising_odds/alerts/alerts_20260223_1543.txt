@@ -1,0 +1,101 @@
+RISING ODDS ALERTS — 2026-02-23 15:43
+═════════════════════════════════════════════════════════════════
+# 1  [SCORE: 90] Barcelona SC (Ecu) vs Inter Miami (Usa) | odds_X RISING 3.75→3.78 (+0.8%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +26.7%
+     Suggested: Back X @ 3.78 | Kelly: 24.2% bankroll
+
+# 2  [SCORE: 90] Viborg vs Nordsjaelland | odds_1 RISING 2.35→2.39 (+1.7%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +4.1%
+     Suggested: Back 1 @ 2.39 | Kelly: 17.3% bankroll
+
+# 3  [SCORE: 90] Liberia vs Saprissa | odds_1 RISING 3.26→3.29 (+0.9%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +32.5%
+     Suggested: Back 1 @ 3.29 | Kelly: 22.7% bankroll
+
+# 4  [SCORE: 90] Mantova vs Carrarese | odds_X RISING 3.12→3.15 (+1.0%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +4.8%
+     Suggested: Back X @ 3.15 | Kelly: 22.2% bankroll
+
+# 5  [SCORE: 90] Hamburger SV vs RB Leipzig | odds_2 RISING 2.09→2.11 (+1.0%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +51.5%
+     Suggested: Back 2 @ 2.11 | Kelly: 13.9% bankroll
+
+# 6  [SCORE: 90] UPNFM vs Olimpia | odds_X RISING 2.83→2.98 (+5.3%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +33.8%
+     Suggested: Back X @ 2.98 | Kelly: 21.4% bankroll
+
+# 7  [SCORE: 90] Alianza vs Plaza Amador | odds_X RISING 3.00→3.08 (+2.7%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +4.6%
+     Suggested: Back X @ 3.08 | Kelly: 21.9% bankroll
+
+# 8  [SCORE: 90] Mannheim vs Alemannia Aachen | odds_1 RISING 2.18→2.23 (+2.3%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +1.7%
+     Suggested: Back 1 @ 2.23 | Kelly: 15.6% bankroll
+
+# 9  [SCORE: 90] Catanzaro vs Frosinone | odds_X RISING 2.95→3.07 (+4.1%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +4.8%
+     Suggested: Back X @ 3.07 | Kelly: 21.8% bankroll
+
+#10  [SCORE: 90] Rijeka vs Lok. Zagreb | odds_X RISING 3.61→3.77 (+4.4%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +2.9%
+     Suggested: Back X @ 3.77 | Kelly: 24.1% bankroll
+
+#11  [SCORE: 90] Grasshoppers vs Lugano | odds_2 RISING 2.03→2.09 (+3.0%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +9.3%
+     Suggested: Back 2 @ 2.09 | Kelly: 13.6% bankroll
+
+#12  [SCORE: 90] Bekescsaba 1912 vs Vasas | odds_X RISING 3.66→3.69 (+0.8%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +12.7%
+     Suggested: Back X @ 3.69 | Kelly: 23.9% bankroll
+
+#13  [SCORE: 90] LKS Lodz vs Chrobry Glogow | odds_2 RISING 3.59→3.79 (+5.6%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +2.8%
+     Suggested: Back 2 @ 3.79 | Kelly: 24.2% bankroll
+
+#14  [SCORE: 90] Legnica vs Slask Wroclaw | odds_X RISING 3.46→3.48 (+0.6%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +2.8%
+     Suggested: Back X @ 3.48 | Kelly: 23.3% bankroll
+
+#15  [SCORE: 90] Cottbus vs Mannheim | odds_X RISING 3.80→3.82 (+0.5%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +1.7%
+     Suggested: Back X @ 3.82 | Kelly: 24.3% bankroll
+
+#16  [SCORE: 90] Cottbus vs Mannheim | odds_2 RISING 3.80→3.84 (+1.1%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +1.7%
+     Suggested: Back 2 @ 3.84 | Kelly: 24.3% bankroll
+
+#17  [SCORE: 90] Mirandes vs Las Palmas | odds_1 RISING 3.29→3.31 (+0.6%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +1.4%
+     Suggested: Back 1 @ 3.31 | Kelly: 22.8% bankroll
+
+#18  [SCORE: 90] Struga vs Sileks | odds_X RISING 3.28→3.31 (+0.9%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +76.4%
+     Suggested: Back X @ 3.31 | Kelly: 22.8% bankroll
+
+#19  [SCORE: 90] Din. Bucuresti vs Univ. Craiova | odds_1 RISING 2.13→2.16 (+1.4%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +4.1%
+     Suggested: Back 1 @ 2.16 | Kelly: 14.6% bankroll
+
+#20  [SCORE: 90] Saitama W vs Parceiro Nagano W | odds_1 RISING 2.44→2.49 (+2.0%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +7.2%
+     Suggested: Back 1 @ 2.49 | Kelly: 18.2% bankroll
+
+#21  [SCORE: 90] Derby vs Swansea | odds_2 RISING 3.46→3.49 (+0.9%)
+     Type: DRIFT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +8.6%
+     Suggested: Back 2 @ 3.49 | Kelly: 23.4% bankroll
+
+#22  [SCORE: 90] Defensa y Justicia vs Belgrano | odds_X RISING 2.87→2.90 (+1.0%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: NO | League ROI: +17.4%
+     Suggested: Back X @ 2.90 | Kelly: 21.0% bankroll
+
+#23  [SCORE: 90] Banfield vs Racing Club | odds_2 RISING 2.26→2.31 (+2.2%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +17.4%
+     Suggested: Back 2 @ 2.31 | Kelly: 16.5% bankroll
+
+#24  [SCORE: 90] Chapelton vs Treasure Beach | odds_2 RISING 3.09→3.13 (+1.3%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +15.0%
+     Suggested: Back 2 @ 3.13 | Kelly: 22.1% bankroll
+
+#25  [SCORE: 90] Sao Jose EC vs Agua Santa | odds_X RISING 2.87→2.92 (+1.7%)
+     Type: NEGLECT_UP | Quality: HIGH | GBM agrees: YES | League ROI: +23.9%
+     Suggested: Back X @ 2.92 | Kelly: 21.1% bankroll

@@ -1,0 +1,3 @@
+timestamp,total_matches,finished,sharp_count,rolling_accuracy,drift_count,status,issues
+2026-02-23T13:18:23.334758,24187,7750,98,30.0,7,WARNING,Low accuracy — consider retraining; Multiple features drifting — data distribution may have changed
+2026-02-23T13:21:28.291952,24187,7750,98,30.0,7,WARNING,Low accuracy — consider retraining; Multiple features drifting — data distribution may have changed
